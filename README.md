@@ -1,6 +1,6 @@
-# VS Translate (Ddict Style)
+# VS Translate
 
-Bôi đen văn bản trong VS Code để dịch ngay tại chỗ, theo phong cách tiện ích Ddict trên trình duyệt.
+Bôi đen văn bản trong VS Code để dịch ngay tại chỗ trong một popup, kèm phiên âm và từ điển theo từ loại.
 
 ## Cách dùng
 
@@ -9,7 +9,7 @@ Bôi đen văn bản trong VS Code để dịch ngay tại chỗ, theo phong cá
 | Bôi đen rồi nhấn **Shift 2 lần** liên tiếp | Dịch vùng đang bôi đen, hiện popup ngay tại chỗ |
 | **Double-click** vào một từ | Dịch ngay, hiện popup kèm phiên âm + từ điển theo từ loại |
 | Chuột phải → **Dịch đoạn bôi đen** | Như phím tắt |
-| Status bar **Ddict: VI** | Mở menu nhanh: đổi ngôn ngữ, nguồn dịch, bật/tắt chế độ |
+| Status bar **Dịch: VI** | Mở menu nhanh: đổi ngôn ngữ, nguồn dịch, bật/tắt chế độ |
 
 Trong popup kết quả có nút **Copy** (copy bản dịch) và **Thay thế** (thay vùng bôi đen bằng bản dịch, hoặc bằng một nghĩa cụ thể trong từ điển).
 
@@ -58,7 +58,7 @@ git clone https://github.com/pytago02/vs-translate.git
 cd vs-translate
 npm install
 npm run package                      # tạo file vs-ddict-translate-<version>.vsix
-code --install-extension vs-ddict-translate-1.0.0.vsix
+code --install-extension vs-ddict-translate-<version>.vsix   # vd: vs-ddict-translate-1.0.1.vsix
 ```
 
 ### Cập nhật / gỡ cài đặt

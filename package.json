@@ -1,8 +1,8 @@
 {
   "name": "vs-ddict-translate",
-  "displayName": "VS Translate (Ddict Style)",
-  "description": "Bôi đen hoặc double-click để dịch ngôn ngữ trực tiếp trong VS Code giống Ddict (Từ điển, phiên âm, Google/OpenAI/Gemini/DeepL).",
-  "version": "1.0.0",
+  "displayName": "VS Translate",
+  "description": "Bôi đen hoặc double-click để dịch ngôn ngữ trực tiếp trong VS Code, kèm từ điển và phiên âm (Google/OpenAI/Gemini/DeepL).",
+  "version": "1.0.1",
   "publisher": "local-dev",
   "license": "MIT",
   "repository": {
@@ -86,7 +86,7 @@
       }
     ],
     "configuration": {
-      "title": "VS Translate (Ddict)",
+      "title": "VS Translate",
       "properties": {
         "vsTranslate.targetLanguage": {
           "type": "string",
@@ -137,7 +137,7 @@
             "deepl"
           ],
           "enumDescriptions": [
-            "Google Translate miễn phí (hỗ trợ từ điển, từ loại & phiên âm như Ddict)",
+            "Google Translate miễn phí (hỗ trợ từ điển, từ loại & phiên âm)",
             "OpenAI API (cần nhập API Key)",
             "Google Gemini API (cần nhập API Key)",
             "DeepL API (cần nhập API Key)"

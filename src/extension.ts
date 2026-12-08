@@ -59,10 +59,10 @@ export function activate(context: vscode.ExtensionContext): void {
     const opts = getOptions();
     const langCode = opts.targetLang.toUpperCase();
     const modeText = opts.enableDoubleClick ? '2xClick' : 'Phím tắt';
-    statusBarItem.text = `$(globe) Ddict: ${langCode} (${modeText})`;
+    statusBarItem.text = `$(globe) Dịch: ${langCode} (${modeText})`;
     statusBarItem.tooltip = new vscode.MarkdownString(
       [
-        `**VS Translate (Ddict Style)**`,
+        `**VS Translate**`,
         `- Ngôn ngữ đích: **${LANGUAGE_LABELS[opts.targetLang] ?? opts.targetLang}**`,
         `- Nguồn dịch: **${PROVIDER_LABELS[opts.provider]}**`,
         `- Dịch ngay khi Double-Click: **${opts.enableDoubleClick ? 'Bật' : 'Tắt'}**`,
@@ -348,7 +348,7 @@ export function activate(context: vscode.ExtensionContext): void {
       const items: Array<{ label: string; description: string; provider: TranslationProvider }> = [
         {
           label: `${current === 'google' ? '$(check) ' : ''}Google Translate (Miễn phí)`,
-          description: 'Không cần API Key · Có từ điển, từ loại & phiên âm giống Ddict',
+          description: 'Không cần API Key · Có từ điển, từ loại & phiên âm',
           provider: 'google',
         },
         {
@@ -446,7 +446,7 @@ export function activate(context: vscode.ExtensionContext): void {
       ];
 
       const picked = await vscode.window.showQuickPick(items, {
-        placeHolder: 'VS Translate (Ddict Style) — Tùy chỉnh nhanh',
+        placeHolder: 'VS Translate — Tùy chỉnh nhanh',
       });
 
       if (!picked) {
