@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package VSIX
+        run: |
+          npx --yes @vscode/vsce package -o vs-translate.vsix
+          VERSION=$(node -p "require('./package.json').version")
+          cp vs-translate.vsix "vs-ddict-translate-${VERSION}.vsix"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.vsix \
+            --title "VS Translate $GITHUB_REF_NAME" \
+            --notes "Tải file \`vs-translate.vsix\` bên dưới rồi cài bằng: Extensions → ... → Install from VSIX. Xem README để biết chi tiết."
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vs-translate-vsix
+          path: '*.vsix'

@@ -1,0 +1,191 @@
+{
+  "name": "vs-ddict-translate",
+  "displayName": "VS Translate (Ddict Style)",
+  "description": "Bôi đen hoặc double-click để dịch ngôn ngữ trực tiếp trong VS Code giống Ddict (Từ điển, phiên âm, Google/OpenAI/Gemini/DeepL).",
+  "version": "1.0.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pytago02/vs-translate.git"
+  },
+  "homepage": "https://github.com/pytago02/vs-translate#readme",
+  "bugs": {
+    "url": "https://github.com/pytago02/vs-translate/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsTranslate.translateSelection",
+        "title": "Dịch đoạn bôi đen",
+        "category": "VS Translate",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "vsTranslate.copyTranslation",
+        "title": "Copy bản dịch",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.replaceSelection",
+        "title": "Thay thế bằng bản dịch",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.changeShortcut",
+        "title": "Đổi phím tắt dịch",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.toggleDoubleClick",
+        "title": "Bật/Tắt dịch ngay khi Double-Click",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.selectTargetLanguage",
+        "title": "Chọn ngôn ngữ đích",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.selectProvider",
+        "title": "Chọn nguồn dịch (Google / OpenAI / Gemini / DeepL)",
+        "category": "VS Translate"
+      },
+      {
+        "command": "vsTranslate.openMenu",
+        "title": "Mở bảng điều khiển nhanh",
+        "category": "VS Translate"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "vsTranslate.translateSelection",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "vsTranslate.translateSelection",
+        "key": "shift shift",
+        "mac": "shift shift",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "VS Translate (Ddict)",
+      "properties": {
+        "vsTranslate.targetLanguage": {
+          "type": "string",
+          "default": "vi",
+          "enum": [
+            "vi",
+            "en",
+            "ja",
+            "ko",
+            "zh-CN",
+            "zh-TW",
+            "fr",
+            "de",
+            "es",
+            "ru"
+          ],
+          "enumDescriptions": [
+            "Tiếng Việt (Vietnamese)",
+            "Tiếng Anh (English)",
+            "Tiếng Nhật (Japanese)",
+            "Tiếng Hàn (Korean)",
+            "Tiếng Trung Giản Thể (Simplified Chinese)",
+            "Tiếng Trung Phồn Thể (Traditional Chinese)",
+            "Tiếng Pháp (French)",
+            "Tiếng Đức (German)",
+            "Tiếng Tây Ban Nha (Spanish)",
+            "Tiếng Nga (Russian)"
+          ],
+          "description": "Ngôn ngữ đích muốn dịch sang."
+        },
+        "vsTranslate.sourceLanguage": {
+          "type": "string",
+          "default": "auto",
+          "description": "Ngôn ngữ nguồn (mặc định 'auto' để tự động nhận diện)."
+        },
+        "vsTranslate.enableDoubleClick": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tự động dịch và hiển thị popup ngay khi double-click vào một từ."
+        },
+        "vsTranslate.provider": {
+          "type": "string",
+          "default": "google",
+          "enum": [
+            "google",
+            "openai",
+            "gemini",
+            "deepl"
+          ],
+          "enumDescriptions": [
+            "Google Translate miễn phí (hỗ trợ từ điển, từ loại & phiên âm như Ddict)",
+            "OpenAI API (cần nhập API Key)",
+            "Google Gemini API (cần nhập API Key)",
+            "DeepL API (cần nhập API Key)"
+          ],
+          "description": "Nguồn dịch thuật sử dụng."
+        },
+        "vsTranslate.openai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key cho OpenAI (hoặc dịch vụ tương thích OpenAI)."
+        },
+        "vsTranslate.openai.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Tên model OpenAI sử dụng để dịch."
+        },
+        "vsTranslate.openai.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "Base URL của OpenAI API (có thể đổi nếu dùng proxy/OpenRouter/Local LLM)."
+        },
+        "vsTranslate.gemini.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key cho Google Gemini (Google AI Studio)."
+        },
+        "vsTranslate.gemini.model": {
+          "type": "string",
+          "default": "gemini-2.5-flash",
+          "description": "Tên model Gemini sử dụng để dịch."
+        },
+        "vsTranslate.deepl.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key cho DeepL (hỗ trợ cả tài khoản Free có đuôi :fx và Pro)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
