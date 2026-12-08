@@ -6,6 +6,7 @@ import {
   ReplaceCommandArgs,
 } from './hoverRenderer';
 import { clearTranslationCache, translateText } from './translator';
+import { registerPreviewTranslation } from './previewTranslate';
 import {
   LANGUAGE_LABELS,
   PROVIDER_LABELS,
@@ -484,6 +485,8 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     })
   );
+
+  registerPreviewTranslation(context, getOptions);
 
   updateStatusBar();
 }

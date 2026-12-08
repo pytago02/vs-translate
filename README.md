@@ -9,9 +9,12 @@ Bôi đen văn bản trong VS Code để dịch ngay tại chỗ trong một pop
 | Bôi đen rồi nhấn **Shift 2 lần** liên tiếp | Dịch vùng đang bôi đen, hiện popup ngay tại chỗ |
 | **Double-click** vào một từ | Dịch ngay, hiện popup kèm phiên âm + từ điển theo từ loại |
 | Chuột phải → **Dịch đoạn bôi đen** | Như phím tắt |
+| Trong **preview** (Markdown preview, preview của extension khác...): bôi đen rồi nhấn **Shift 2 lần**, hoặc chuột phải → **Dịch đoạn bôi đen** | Kết quả hiện ở khung **VS Translate → Bản dịch** trong panel phía dưới |
 | Status bar **Dịch: VI** | Mở menu nhanh: đổi ngôn ngữ, nguồn dịch, bật/tắt chế độ |
 
 Trong popup kết quả có nút **Copy** (copy bản dịch) và **Thay thế** (thay vùng bôi đen bằng bản dịch, hoặc bằng một nghĩa cụ thể trong từ điển).
+
+> **Vì sao trong preview kết quả không hiện popup tại chỗ?** VS Code không cho extension chèn giao diện vào preview của extension khác. Khi dịch trong preview, extension tạm dùng lệnh Copy của VS Code để lấy đoạn bôi đen, rồi khôi phục lại clipboard của bạn ngay sau đó.
 
 ## Đổi phím tắt
 

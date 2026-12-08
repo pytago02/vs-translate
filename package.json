@@ -2,7 +2,7 @@
   "name": "vs-ddict-translate",
   "displayName": "VS Translate",
   "description": "Bôi đen hoặc double-click để dịch ngôn ngữ trực tiếp trong VS Code, kèm từ điển và phiên âm (Google/OpenAI/Gemini/DeepL).",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "local-dev",
   "license": "MIT",
   "repository": {
@@ -28,6 +28,12 @@
     "commands": [
       {
         "command": "vsTranslate.translateSelection",
+        "title": "Dịch đoạn bôi đen",
+        "category": "VS Translate",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "vsTranslate.translateWebviewSelection",
         "title": "Dịch đoạn bôi đen",
         "category": "VS Translate",
         "icon": "$(globe)"
@@ -68,12 +74,43 @@
         "category": "VS Translate"
       }
     ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "vsTranslatePanel",
+          "title": "VS Translate",
+          "icon": "$(globe)"
+        }
+      ]
+    },
+    "views": {
+      "vsTranslatePanel": [
+        {
+          "type": "webview",
+          "id": "vsTranslate.resultView",
+          "name": "Bản dịch"
+        }
+      ]
+    },
     "menus": {
       "editor/context": [
         {
           "when": "editorHasSelection",
           "command": "vsTranslate.translateSelection",
           "group": "navigation@1"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "vsTranslate.translateWebviewSelection",
+          "when": "webviewId",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vsTranslate.translateWebviewSelection",
+          "when": "activeWebviewPanelId"
         }
       ]
     },
@@ -83,6 +120,12 @@
         "key": "shift shift",
         "mac": "shift shift",
         "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "vsTranslate.translateWebviewSelection",
+        "key": "shift shift",
+        "mac": "shift shift",
+        "when": "activeWebviewPanelId && !editorTextFocus && !inputFocus"
       }
     ],
     "configuration": {
